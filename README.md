@@ -11,81 +11,45 @@ Profile to Site 把“建立个人数字身份”做成一套可复用流程：�
 
 仓库刻意以空白状态发布：`content/` 中没有默认人物、项目或文章，`public/` 中也没有个人头像。用户 clone 后启动的是自己的首次生成流程，不需要先删除别人的 Demo。
 
-> 注意：同一个本地仓库不要同时运行多个生成、更新或构建任务，否则它们会共用 YAML、展示组件、缓存和 `dist/`。同一任务可以另开终端保持预览服务；制作另一个网站时，请使用另一个独立 clone/目录。
+> 注意：一个仓库同一时间只让一个 Agent 工作。要制作另一个网站，请重新 clone 到新的文件夹。
 
-## 运行前提：编程 Agent harness
+## 开始前需要什么
 
-最低要求不是某个模型品牌，而是当前 Agent 能够：
+只需要准备三样东西：
 
-1. 读取、搜索和修改本地仓库文件。
-2. 执行 Shell 命令，包括安装依赖、测试、构建和启动本地服务器。
-3. 在同一任务里持续与用户确认内容和设计。
+- Git：用来下载项目。
+- Node.js `22.12.0` 或更高版本：用来运行网站。
+- 一个能打开本地文件夹并执行命令的 AI 编程工具，例如 Codex、Claude Code 或 OpenCode。连接 Kimi、GLM 等模型的同类工具也可以。
 
-可以使用 Codex、Claude Code、OpenCode，或由 Claude、Kimi、GLM 等代码模型驱动、具备相同本地能力的同类 harness。本项目不按底层模型分叉流程，也不把网页聊天列入支持范围。
+简单判断方法：如果这个 AI 工具能够直接修改项目文件，并替你运行 `npm` 命令，就可以使用本项目。普通网页聊天无法直接完成这套流程。
 
-浏览器自动化、截图、图片理解和图片生成都是可选增强。没有这些能力时，Agent 会照常生成三个本地 HTML 设计预览并给出 URL，由你在系统浏览器中选择。
+不需要额外安装截图或图片生成工具。Agent 没有浏览器能力时，也会给你一个本地网址查看设计方案。
 
-更多兼容边界见 [`docs/AGENT_COMPATIBILITY.md`](docs/AGENT_COMPATIBILITY.md)。
+想了解详细兼容范围，可以查看 [`docs/AGENT_COMPATIBILITY.md`](docs/AGENT_COMPATIBILITY.md)。
 
-## 从 GitHub 开始
+## 最快开始
 
-### 0. 准备环境
+### 1. 下载项目
 
-需要安装：
-
-- Git。
-- Node.js `22.12.0` 或更高版本。
-- 一个满足上面最低能力的编程 Agent。
-
-先检查：
-
-```bash
-git --version
-node -v
-npm -v
-```
-
-仓库带有 `.nvmrc`。使用 nvm 时可运行：
-
-```bash
-nvm install
-nvm use
-```
-
-### 1. 建立自己的仓库
-
-准备长期使用时，推荐在 GitHub 仓库页面点击 **Use this template**，创建你自己的仓库，再克隆新仓库：
-
-```bash
-git clone <你的仓库地址>
-cd <你的仓库目录>
-```
-
-只想先体验或进行陌生读者测试，也可以直接克隆原仓库：
+打开终端，依次复制下面两行：
 
 ```bash
 git clone https://github.com/Skyward666/profile-to-site.git
 cd profile-to-site
 ```
 
-直接 clone 原仓库不会自动变成你自己的可推送仓库；这正是 **Use this template** 与普通 clone 的区别。
+如果准备长期维护并保存到自己的 GitHub，可以先在仓库页面点击 **Use this template**，再 clone 你创建的新仓库。只想体验流程时，直接使用上面的命令即可。
 
-### 2. 检查环境并安装依赖
+### 2. 安装并检查
 
 ```bash
-npm run preflight
 npm ci
-```
-
-`npm ci` 按锁定版本安装，适合从全新 clone 开始。Node 版本过低时，中文环境检查会在安装前停止并告诉你如何升级。
-
-建议在改资料前先跑一次基线：
-
-```bash
 npm run check:template
 ```
 
-它会确认仓库仍是无 Demo 的空白起点，并用 `tests/fixtures/` 中不会上站的内部资料验证 Schema、类型、构建和内容隔离。这样可以先区分“电脑环境问题”和“个性化修改问题”。合法的空项目/空文章夹具可能触发 Astro 的 empty collection 提示；脚本会提前说明，最终以命令退出状态为准。
+第一条命令安装网站需要的文件，第二条命令确认模板可以正常运行。Node.js 版本太低时，终端会直接用中文告诉你需要升级。
+
+检查过程中可能看到关于“内容为空”的英文提示，这是正常现象；最后显示成功即可。
 
 ### 3. 交给编程 Agent
 
