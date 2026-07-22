@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract placeholder portrait for Alex</title>
+  <desc id="desc">An abstract portrait made from an orange sun, warm paper tones, and the letter A</desc>
+  <rect width="720" height="900" fill="#fffaf1"/>
+  <circle cx="535" cy="210" r="130" fill="#d94f2b"/>
+  <path d="M110 720 300 190h122l190 530H480l-35-110H268l-35 110H110Zm193-222h107l-53-171-54 171Z" fill="#191713"/>
+  <path d="M0 790h720v110H0z" fill="#f1ede4"/>
+  <text x="52" y="857" fill="#191713" font-family="Arial, sans-serif" font-size="30" letter-spacing="9">ALEX / BUILDER</text>
+</svg>

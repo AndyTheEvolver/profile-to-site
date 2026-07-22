@@ -1,0 +1,13 @@
+name: 测试人物
+displayName: Profile Fixture
+role: 独立专业人士 / 内容创作者
+tagline: 一个只有基础资料的个人网站，也应该完整、清楚并且可以被浏览。
+intro: 这是一套不对应任何真实人物的中性测试资料，用于验证最小个人站点。
+bio:
+  - 当用户暂时没有项目、文章、头像或公开联系方式时，网站仍然需要正常生成，并专注于已经确认的个人介绍。
+skills: []
+socials: []
+highlights: []
+seo:
+  title: Profile Fixture — 最小个人资料测试
+  description: 一套不包含项目、文章、头像和公开联系方式的中性测试资料。

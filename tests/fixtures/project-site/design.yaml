@@ -1,0 +1,18 @@
+direction: warm-editorial
+tone: calm-confident
+colorScheme: light
+density: comfortable
+motion: none
+heroLayout: editorial
+projectLayout: list
+palette:
+  background: "#f1ede4"
+  surface: "#fffaf1"
+  text: "#191713"
+  muted: "#746e63"
+  accent: "#d94f2b"
+  line: "#d5cdbf"
+principles:
+  - Read like a clear and warm working notebook
+  - Use structure to explain complex work
+  - Do not depend on decorative motion

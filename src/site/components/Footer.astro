@@ -1,0 +1,24 @@
+---
+import type { Profile } from '../../core/schema';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div>
+    <p class="footer-name">{profile.displayName}</p>
+    <p>{profile.role}</p>
+  </div>
+
+  <div class="footer-meta">
+    {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+    <p>© {year} {profile.name}</p>
+  </div>
+
+  {profile.notice && <p class="site-notice">{profile.notice}</p>}
+</footer>

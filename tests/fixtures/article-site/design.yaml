@@ -1,0 +1,16 @@
+direction: editorial-test
+tone: clear
+colorScheme: light
+density: comfortable
+motion: none
+heroLayout: editorial
+projectLayout: list
+palette:
+  background: "#f1ede4"
+  surface: "#fffaf1"
+  text: "#191713"
+  muted: "#6e685e"
+  accent: "#b53720"
+  line: "#d5cdbf"
+principles:
+  - 保持测试资料简单且可读

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地视口检查台 · Profile to Site</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171a21;
+        --muted: #626976;
+        --paper: #f5f2e9;
+        --panel: #fffdf7;
+        --line: #c9c5b9;
+        --accent: #075d54;
+        --accent-light: #d8eee8;
+        --focus: #ef7d32;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        color: var(--ink);
+        background:
+          linear-gradient(rgba(23, 26, 33, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 26, 33, 0.04) 1px, transparent 1px),
+          var(--paper);
+        background-size: 24px 24px;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button,
+      input {
+        min-height: 44px;
+        border: 1px solid var(--ink);
+      }
+
+      button {
+        padding: 0.62rem 0.9rem;
+        color: var(--ink);
+        background: var(--panel);
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      button:hover {
+        background: var(--accent-light);
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      button[aria-pressed="true"] {
+        color: white;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .masthead {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        align-items: end;
+        padding: clamp(1.2rem, 3vw, 2.5rem);
+        color: white;
+        background: var(--ink);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.45rem;
+        color: #9cded4;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.65rem, 4vw, 3.4rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .masthead p:last-child {
+        max-width: 32rem;
+        margin: 0;
+        color: #d7d9dd;
+        line-height: 1.55;
+      }
+
+      main {
+        width: min(100%, 1680px);
+        margin: 0 auto;
+        padding: clamp(1rem, 2vw, 2rem);
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: minmax(16rem, 1.4fr) minmax(20rem, 2fr) auto;
+        gap: 1rem;
+        align-items: end;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: rgba(255, 253, 247, 0.96);
+        box-shadow: 7px 7px 0 rgba(23, 26, 33, 0.12);
+      }
+
+      label,
+      legend,
+      .control-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+      }
+
+      .path-row,
+      .button-row,
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .path-row input {
+        min-width: 10rem;
+        flex: 1 1 13rem;
+        padding: 0.6rem 0.75rem;
+        color: var(--ink);
+        background: white;
+      }
+
+      fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      legend {
+        padding: 0;
+      }
+
+      .hint {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .status-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.6rem 1rem;
+        margin: 1.4rem 0 0.65rem;
+        font-size: 0.85rem;
+        font-weight: 750;
+      }
+
+      #loadStatus {
+        color: var(--muted);
+      }
+
+      .workspace {
+        min-height: 18rem;
+        overflow: hidden;
+        padding: clamp(1rem, 3vw, 2.5rem);
+        border: 1px solid var(--ink);
+        background: #cbd1d4;
+        box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.45);
+      }
+
+      .viewport-shell {
+        position: relative;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 16px 42px rgba(23, 26, 33, 0.24);
+      }
+
+      .viewport-shell::before {
+        content: attr(data-measurement);
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        padding: 0.28rem 0.45rem;
+        color: white;
+        background: rgba(23, 26, 33, 0.86);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        pointer-events: none;
+      }
+
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        border: 0;
+        background: white;
+        transform-origin: top left;
+      }
+
+      .footnote {
+        margin: 0.8rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 1000px) {
+        .masthead,
+        .controls {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .masthead p:last-child {
+          max-width: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Profile to Site · Local QA</p>
+        <h1>本地视口检查台</h1>
+      </div>
+      <p>不用打开开发者工具。选择页面和尺寸，就能按真实视口渲染网站；画面只为适应屏幕而等比缩放。</p>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="检查设置">
+        <form id="pathForm">
+          <label for="pathInput">站内路径</label>
+          <div class="path-row">
+            <input id="pathInput" name="path" value="/" inputmode="url" autocomplete="off" spellcheck="false" />
+            <button type="submit">打开路径</button>
+          </div>
+          <p class="hint">例如：<code>/</code>、<code>/about/</code>、<code>/projects/</code>。这里只接受当前网站内的路径。</p>
+        </form>
+
+        <fieldset>
+          <legend>真实视口</legend>
+          <div class="button-row" id="sizeButtons">
+            <button type="button" data-width="1440" data-height="900" aria-pressed="true">桌面 1440 × 900</button>
+            <button type="button" data-width="1024" data-height="768" aria-pressed="false">小桌面 1024 × 768</button>
+            <button type="button" data-width="768" data-height="1024" aria-pressed="false">平板 768 × 1024</button>
+            <button type="button" data-width="390" data-height="844" aria-pressed="false">手机 390 × 844</button>
+          </div>
+        </fieldset>
+
+        <div>
+          <span class="control-label">页面操作</span>
+          <div class="actions">
+            <button type="button" id="refreshButton">刷新页面</button>
+            <button type="button" id="newWindowButton">在新窗口打开</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="status-bar" aria-live="polite">
+        <span id="viewportStatus">真实视口：1440 × 900 px</span>
+        <span id="loadStatus">准备加载 /</span>
+      </div>
+
+      <section class="workspace" id="workspace" aria-label="网站视口预览">
+        <div class="viewport-shell" id="viewportShell" data-measurement="1440 × 900">
+          <iframe id="siteFrame" title="正在检查的网站页面" src="/"></iframe>
+        </div>
+      </section>
+
+      <p class="footnote">
+        “真实视口”是网页实际用于排版的宽高；“当前显示比例”只影响你在本页看到的大小，不会改变网页的断点。
+        新窗口由浏览器决定窗口大小，精确尺寸请以检查台内的画面为准。
+      </p>
+    </main>
+
+    <script>
+      const pathForm = document.querySelector('#pathForm');
+      const pathInput = document.querySelector('#pathInput');
+      const sizeButtons = [...document.querySelectorAll('#sizeButtons button')];
+      const refreshButton = document.querySelector('#refreshButton');
+      const newWindowButton = document.querySelector('#newWindowButton');
+      const workspace = document.querySelector('#workspace');
+      const viewportShell = document.querySelector('#viewportShell');
+      const siteFrame = document.querySelector('#siteFrame');
+      const viewportStatus = document.querySelector('#viewportStatus');
+      const loadStatus = document.querySelector('#loadStatus');
+
+      let currentPath = '/';
+      let viewportWidth = 1440;
+      let viewportHeight = 900;
+
+      function normalizeSitePath(rawValue) {
+        const value = rawValue.trim() || '/';
+        const url = new URL(value, window.location.origin);
+        if (url.origin !== window.location.origin) {
+          throw new Error('请输入当前网站内的路径，不要输入其他网站的网址。');
+        }
+        if (url.pathname === '/__qa__' || url.pathname.startsWith('/__qa__/')) {
+          throw new Error('检查台不能嵌套打开自己，请输入网站页面路径。');
+        }
+        return `${url.pathname}${url.search}${url.hash}`;
+      }
+
+      function updateAddressBar() {
+        const query = new URLSearchParams();
+        query.set('path', currentPath);
+        query.set('size', `${viewportWidth}x${viewportHeight}`);
+        window.history.replaceState(null, '', `/__qa__/?${query.toString()}`);
+      }
+
+      function fitViewport() {
+        const workspaceStyle = window.getComputedStyle(workspace);
+        const horizontalPadding = parseFloat(workspaceStyle.paddingLeft) + parseFloat(workspaceStyle.paddingRight);
+        const availableWidth = Math.max(280, workspace.clientWidth - horizontalPadding);
+        const scale = Math.min(1, availableWidth / viewportWidth);
+        const displayedWidth = Math.round(viewportWidth * scale);
+        const displayedHeight = Math.round(viewportHeight * scale);
+
+        viewportShell.style.width = `${displayedWidth}px`;
+        viewportShell.style.height = `${displayedHeight}px`;
+        viewportShell.dataset.measurement = `${viewportWidth} × ${viewportHeight}`;
+        siteFrame.style.width = `${viewportWidth}px`;
+        siteFrame.style.height = `${viewportHeight}px`;
+        siteFrame.style.transform = `scale(${scale})`;
+        viewportStatus.textContent = `真实视口：${viewportWidth} × ${viewportHeight} px · 当前显示比例：${Math.round(scale * 100)}%`;
+      }
+
+      function selectViewport(width, height) {
+        viewportWidth = width;
+        viewportHeight = height;
+        for (const button of sizeButtons) {
+          const selected = Number(button.dataset.width) === width && Number(button.dataset.height) === height;
+          button.setAttribute('aria-pressed', String(selected));
+        }
+        fitViewport();
+        updateAddressBar();
+      }
+
+      function loadPath(value) {
+        try {
+          currentPath = normalizeSitePath(value);
+          pathInput.value = currentPath;
+          loadStatus.textContent = `正在加载 ${currentPath}`;
+          siteFrame.src = currentPath;
+          updateAddressBar();
+        } catch (error) {
+          loadStatus.textContent = error instanceof Error ? error.message : String(error);
+          pathInput.focus();
+        }
+      }
+
+      pathForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        loadPath(pathInput.value);
+      });
+
+      for (const button of sizeButtons) {
+        button.addEventListener('click', () => {
+          selectViewport(Number(button.dataset.width), Number(button.dataset.height));
+        });
+      }
+
+      refreshButton.addEventListener('click', () => {
+        loadStatus.textContent = `正在刷新 ${currentPath}`;
+        siteFrame.src = currentPath;
+      });
+
+      newWindowButton.addEventListener('click', () => {
+        window.open(new URL(currentPath, window.location.origin), '_blank', 'noopener');
+      });
+
+      siteFrame.addEventListener('load', () => {
+        try {
+          const frameLocation = siteFrame.contentWindow.location;
+          const actualPath = `${frameLocation.pathname}${frameLocation.search}${frameLocation.hash}`;
+          if (actualPath !== '/__qa__/' && !actualPath.startsWith('/__qa__/')) {
+            currentPath = actualPath;
+            pathInput.value = currentPath;
+            updateAddressBar();
+          }
+        } catch {
+          // The QA server is same-origin. Keep the requested path if a browser
+          // extension or unusual security policy prevents reading the frame URL.
+        }
+        loadStatus.textContent = `已加载 ${currentPath}`;
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedSize = /^(1440x900|1024x768|768x1024|390x844)$/.exec(params.get('size') || '');
+      if (requestedSize) {
+        const [width, height] = requestedSize[1].split('x').map(Number);
+        selectViewport(width, height);
+      } else {
+        selectViewport(1440, 900);
+      }
+
+      if (params.has('path')) loadPath(params.get('path'));
+      else loadPath('/');
+
+      if ('ResizeObserver' in window) new ResizeObserver(fitViewport).observe(workspace);
+      else window.addEventListener('resize', fitViewport);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">未发布草稿封面测试素材</title>
+  <desc id="desc">只用于验证草稿封面不会进入静态产物的抽象图形</desc>
+  <rect width="1200" height="760" fill="#25222d"/>
+  <path d="M120 600 420 180l180 250 180-300 300 470Z" fill="#d85f45"/>
+</svg>

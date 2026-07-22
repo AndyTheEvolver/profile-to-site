@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">中性测试占位头像</title>
+  <desc id="desc">由几何圆形、方块和线条组成的抽象测试头像，不代表真实人物</desc>
+  <rect width="720" height="900" fill="#fffaf1"/>
+  <circle cx="360" cy="330" r="158" fill="#b53720"/>
+  <circle cx="360" cy="330" r="88" fill="#f1ede4"/>
+  <path d="M130 760c38-159 118-238 230-238s192 79 230 238H130Z" fill="#191713"/>
+  <path d="M150 790h420" fill="none" stroke="#6e685e" stroke-width="18" stroke-linecap="round"/>
+</svg>

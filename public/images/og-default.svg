@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Profile to Site default social image</title>
+  <desc id="desc">A neutral abstract graphic with a bright green circle, pale diagonal line, and dark background</desc>
+  <rect width="1200" height="630" fill="#11120f"/>
+  <circle cx="1015" cy="120" r="205" fill="#d8ff3e"/>
+  <path d="M760-30h145L600 660H455L760-30Z" fill="#f5f2e9" opacity=".12"/>
+  <path d="M80 455h440" stroke="#f5f2e9" stroke-width="42"/>
+  <path d="M80 520h275" stroke="#d8ff3e" stroke-width="18"/>
+  <rect x="80" y="95" width="92" height="92" rx="18" fill="none" stroke="#d8ff3e" stroke-width="14"/>
+  <path d="m108 145 18 18 32-42" fill="none" stroke="#f5f2e9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entrySlug, formatDate } from '../../core/content';
+import { getUiText } from '../i18n';
+import TitleText from './TitleText.astro';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  language: string;
+}
+
+const { article, language } = Astro.props;
+const ui = getUiText(language);
+---
+
+<article class="article-card">
+  <a href={`/articles/${entrySlug(article)}/`}>
+    <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date, language)}</time>
+    <h3><TitleText text={article.data.title} /></h3>
+    <p>{article.data.summary}</p>
+    <span class="text-link">{ui.articles.readMore} <span aria-hidden="true">→</span></span>
+  </a>
+</article>

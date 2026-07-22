@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-fixture-project/
+dist-fixture-article/
+dist-fixture-profile/
+dist-test-*/
+dist*.tmp/
+/public/design-options/
+/artifacts/qa/
+/content/PRIVATE_NOTES.md
+.astro/
+.DS_Store
+.env
+.env.*
+!.env.example
+npm-debug.log*

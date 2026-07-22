@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entrySlug, formatDate } from '../../core/content';
+import { getUiText, projectStatusLabel } from '../i18n';
+import TitleText from './TitleText.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+  language: string;
+}
+
+const { project, index, language } = Astro.props;
+const ui = getUiText(language);
+const href = `/projects/${entrySlug(project)}/`;
+---
+
+<article class="project-card">
+  <a class="project-card-link" href={href} aria-label={ui.projects.viewAriaLabel(project.data.title)}>
+    <div class="project-card-topline">
+      <span>{String(index + 1).padStart(2, '0')}</span>
+      <span>{projectStatusLabel(project.data.status, language)}</span>
+    </div>
+
+    {project.data.cover ? (
+      <div class="project-cover">
+        <img src={project.data.cover} alt="" width="1200" height="760" loading="lazy" />
+      </div>
+    ) : (
+      <div class="project-cover project-cover-placeholder" aria-hidden="true">
+        <span>{project.data.title.slice(0, 1)}</span>
+      </div>
+    )}
+
+    <div class="project-card-body">
+      <div>
+        <h3><TitleText text={project.data.title} /></h3>
+        <p>{project.data.summary}</p>
+      </div>
+      <div class="project-card-meta">
+        <ul aria-label={ui.projects.tagsAriaLabel}>
+          {project.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+        <time datetime={project.data.date.toISOString()}>{formatDate(project.data.date, language)}</time>
+      </div>
+    </div>
+  </a>
+</article>

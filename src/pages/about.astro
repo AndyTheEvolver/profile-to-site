@@ -1,0 +1,54 @@
+---
+import { getSiteContent } from '../core/content';
+import SocialLinks from '../site/components/SocialLinks.astro';
+import TitleText from '../site/components/TitleText.astro';
+import { getUiText } from '../site/i18n';
+import BaseLayout from '../site/layouts/BaseLayout.astro';
+
+const { profile } = await getSiteContent();
+const ui = getUiText(profile.language);
+const hasFacts = Boolean(
+  profile.location
+  || profile.availability
+  || profile.email
+  || profile.socials.length > 0
+);
+---
+
+<BaseLayout title={ui.about.pageTitle} description={profile.intro}>
+  <article class="about-page">
+    <header class:list={['about-header', { 'about-header-no-avatar': !profile.avatar }]}>
+      <div>
+        <p class="eyebrow">{ui.about.eyebrow(profile.displayName)}</p>
+        <h1><TitleText text={profile.role} /></h1>
+      </div>
+      {profile.avatar && (
+        <img src={profile.avatar} alt={ui.about.avatarAlt(profile.displayName)} width="720" height="900" />
+      )}
+    </header>
+
+    <div class:list={['about-content', { 'about-content-solo': !hasFacts }]}>
+      {hasFacts && (
+        <div class="about-facts">
+          {profile.location && <p><span>{ui.about.location}</span>{profile.location}</p>}
+          {profile.availability && <p><span>{ui.about.availability}</span>{profile.availability}</p>}
+          {profile.email && <p><span>{ui.about.contact}</span><a href={`mailto:${profile.email}`}>{profile.email}</a></p>}
+          <SocialLinks socials={profile.socials} language={profile.language} />
+        </div>
+      )}
+
+      <div class="about-copy">
+        {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
+
+        {profile.skills.length > 0 && (
+          <div class="skills-block">
+            <h2>{ui.about.skills}</h2>
+            <ul>
+              {profile.skills.map((skill) => <li>{skill}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

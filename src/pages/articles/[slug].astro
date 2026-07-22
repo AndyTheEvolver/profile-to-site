@@ -1,0 +1,49 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { entrySlug, formatDate, getSiteContent } from '../../core/content';
+import BaseLayout from '../../site/layouts/BaseLayout.astro';
+import TitleText from '../../site/components/TitleText.astro';
+import { getUiText } from '../../site/i18n';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { slug: entrySlug(article) },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { profile } = await getSiteContent();
+const ui = getUiText(profile.language);
+---
+
+<BaseLayout title={article.data.title} description={article.data.summary} image={article.data.cover} type="article">
+  <article class="detail-page article-detail">
+    <header class="detail-header">
+      <a class="back-link" href="/articles/">{ui.articles.back}</a>
+      <p class="eyebrow">{ui.articles.eyebrow}</p>
+      <h1><TitleText text={article.data.title} /></h1>
+      <p class="detail-summary">{article.data.summary}</p>
+      <div class="article-byline">
+        <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date, profile.language)}</time>
+        {article.data.tags.length > 0 && <span>{article.data.tags.join(' / ')}</span>}
+      </div>
+    </header>
+
+    {article.data.cover && (
+      <figure class="detail-cover">
+        <img src={article.data.cover} alt="" width="1600" height="960" />
+      </figure>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

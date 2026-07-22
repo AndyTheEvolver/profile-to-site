@@ -1,0 +1,54 @@
+---
+import type { Profile } from '../../core/schema';
+import { getUiText } from '../i18n';
+import SocialLinks from './SocialLinks.astro';
+import TitleText from './TitleText.astro';
+
+interface Props {
+  profile: Profile;
+  hasProjects: boolean;
+  hasArticles: boolean;
+}
+
+const { profile, hasProjects, hasArticles } = Astro.props;
+const ui = getUiText(profile.language);
+const primaryAction = hasProjects
+  ? { href: '/projects/', label: ui.hero.viewProjects }
+  : hasArticles
+    ? { href: '/articles/', label: ui.hero.readArticles }
+    : { href: '/about/', label: ui.hero.learnMore };
+---
+
+<section class:list={['hero', { 'hero-no-avatar': !profile.avatar }]} aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">{profile.role}</p>
+    <h1 id="hero-title"><TitleText text={profile.tagline} /></h1>
+    <p class="hero-intro">{profile.intro}</p>
+
+    <div class="hero-actions">
+      <a class="button button-primary" href={primaryAction.href}>{primaryAction.label}</a>
+      {profile.email && <a class="button button-secondary" href={`mailto:${profile.email}`}>{ui.hero.contact}</a>}
+    </div>
+
+    <SocialLinks socials={profile.socials} language={profile.language} />
+  </div>
+
+  {profile.avatar && (
+    <div class="hero-visual">
+      <div class="portrait-frame">
+        <img src={profile.avatar} alt={ui.hero.avatarAlt(profile.displayName)} width="720" height="900" />
+      </div>
+    </div>
+  )}
+
+  {profile.highlights.length > 0 && (
+    <dl class="hero-highlights">
+      {profile.highlights.map((highlight) => (
+        <div>
+          <dt>{highlight.label}</dt>
+          <dd>{highlight.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</section>

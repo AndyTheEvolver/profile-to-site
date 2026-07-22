@@ -1,0 +1,40 @@
+---
+interface Props {
+  text: string;
+  tailLength?: number;
+}
+
+const { text, tailLength = 4 } = Astro.props;
+const characters = Array.from(text);
+const hasHanCharacters = /\p{Script=Han}/u.test(text);
+const shouldProtectTail = hasHanCharacters && characters.length > tailLength;
+const isLatinWordCharacter = (character: string) => /[A-Za-z0-9]/.test(character);
+const cannotStartLine = (character: string) => /[，。！？；：、,.!?;:）】》」』”’]/.test(character);
+const maximumProtectedLength = Math.max(tailLength, 6);
+let splitAt = shouldProtectTail ? characters.length - tailLength : characters.length;
+
+// Keep closing punctuation with at least one preceding character.
+while (splitAt > 0 && cannotStartLine(characters[splitAt])) {
+  splitAt -= 1;
+}
+
+// If the nominal split lands inside a Latin word, keep the whole word together.
+while (
+  splitAt > 0
+  && splitAt < characters.length
+  && isLatinWordCharacter(characters[splitAt])
+  && isLatinWordCharacter(characters[splitAt - 1])
+) {
+  splitAt -= 1;
+}
+
+// Do not turn an arbitrarily long final Latin token into an unbreakable span.
+if (characters.length - splitAt > maximumProtectedLength) {
+  splitAt = characters.length;
+}
+
+const lead = characters.slice(0, splitAt).join('');
+const tail = characters.slice(splitAt).join('');
+---
+
+{lead}{tail && <span class="title-tail">{tail}</span>}

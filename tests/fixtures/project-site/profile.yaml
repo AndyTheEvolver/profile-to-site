@@ -1,0 +1,30 @@
+name: Alex Lin
+displayName: Alex Lin
+role: AI Product Engineer / Independent Creator
+tagline: Turning ambiguous AI ideas into products people actually use.
+intro: I work across research, product, and engineering, with a focus on turning model capabilities into clear and reliable human workflows.
+bio:
+  - I am an independent engineer focused on AI products. I prefer to design from real working situations rather than model demonstrations.
+  - My process is to prototype quickly, observe where failures happen, and turn the useful parts into simple, repeatable systems.
+avatar: /images/fixtures/alex-avatar.svg
+email: alex@example.com
+language: en
+location: Paris / Remote
+availability: Available for focused product collaborations
+skills:
+  - AI product design
+  - Prototyping
+  - Developer tools
+socials:
+  - label: GitHub
+    url: https://github.com/example
+  - label: LinkedIn
+    url: https://www.linkedin.com
+highlights:
+  - value: "12"
+    label: Product experiments
+  - value: "4"
+    label: Open-source projects
+seo:
+  title: Alex Lin — AI Product Engineer
+  description: Alex Lin's personal site, featuring AI products, developer tools, and independent creative work.

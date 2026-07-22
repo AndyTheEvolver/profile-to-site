@@ -1,0 +1,16 @@
+name: Broken Example
+role: 缺少昵称的无效人物
+tagline: 这个 fixture 应该校验失败。
+intro: 它用于证明必填字段缺失时构建流程能够给出清晰错误。
+bio:
+  - 这是一段足够长但仍然无效的示例介绍。
+avatar: /images/missing-avatar.svg
+email: not-an-email
+emial: typo-should-not-be-ignored@example.com
+language: fr-FR
+socials:
+  - label: Insecure link
+    url: http://example.com
+seo:
+  title: Broken
+  description: 这是一个故意缺失内容并包含错误字段的无效测试人物。

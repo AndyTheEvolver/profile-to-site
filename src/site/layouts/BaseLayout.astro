@@ -1,0 +1,78 @@
+---
+import { getSiteContent } from '../../core/content';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getUiText } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image = '/images/og-default.svg', type = 'website' } = Astro.props;
+const { profile, design, projects, articles } = await getSiteContent();
+const ui = getUiText(profile.language);
+const pageTitle = title ? `${title} — ${profile.displayName}` : profile.seo.title;
+const pageDescription = description ?? profile.seo.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+const themeStyle = [
+  `--color-background:${design.palette.background}`,
+  `--color-surface:${design.palette.surface}`,
+  `--color-text:${design.palette.text}`,
+  `--color-muted:${design.palette.muted}`,
+  `--color-accent:${design.palette.accent}`,
+  `--color-line:${design.palette.line}`,
+].join(';');
+---
+
+<!doctype html>
+<html lang={profile.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content={design.palette.background} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={ui.rssTitle(profile.displayName)} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <title>{pageTitle}</title>
+  </head>
+  <body
+    style={themeStyle}
+    data-color-scheme={design.colorScheme}
+    data-density={design.density}
+    data-motion={design.motion}
+    data-hero-layout={design.heroLayout}
+    data-project-layout={design.projectLayout}
+  >
+    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
+    <div class="site-shell">
+      <Header
+        displayName={profile.displayName}
+        hasProjects={projects.length > 0}
+        hasArticles={articles.length > 0}
+        pathname={Astro.url.pathname}
+        language={profile.language}
+      />
+      <main id="main-content">
+        <slot />
+      </main>
+      <Footer profile={profile} />
+    </div>
+  </body>
+</html>

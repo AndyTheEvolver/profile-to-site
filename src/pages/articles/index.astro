@@ -1,0 +1,32 @@
+---
+import { getSiteContent } from '../../core/content';
+import ArticleCard from '../../site/components/ArticleCard.astro';
+import TitleText from '../../site/components/TitleText.astro';
+import { getUiText } from '../../site/i18n';
+import BaseLayout from '../../site/layouts/BaseLayout.astro';
+
+const { profile, articles } = await getSiteContent();
+const ui = getUiText(profile.language);
+---
+
+<BaseLayout title={ui.articles.pageTitle} description={ui.articles.pageDescription}>
+  <header class="page-hero">
+    <p class="eyebrow">{ui.articles.eyebrow}</p>
+    <h1><TitleText text={ui.articles.headline} /></h1>
+    <p>{ui.articles.introduction}</p>
+  </header>
+
+  <section class="page-section page-section-first" aria-label={ui.articles.allAriaLabel}>
+    {articles.length > 0 ? (
+      <div class="article-grid article-grid-full">
+        {articles.map((article) => <ArticleCard article={article} language={profile.language} />)}
+      </div>
+    ) : (
+      <div class="empty-state">
+        <p class="eyebrow">{ui.articles.emptyEyebrow}</p>
+        <h2><TitleText text={ui.articles.emptyTitle} /></h2>
+        <p>{ui.articles.emptyDescription}</p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

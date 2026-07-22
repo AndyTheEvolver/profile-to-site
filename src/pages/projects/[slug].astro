@@ -1,0 +1,64 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { entrySlug, formatDate, getSiteContent } from '../../core/content';
+import BaseLayout from '../../site/layouts/BaseLayout.astro';
+import TitleText from '../../site/components/TitleText.astro';
+import { getUiText, projectStatusLabel } from '../../site/i18n';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: entrySlug(project) },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { profile } = await getSiteContent();
+const ui = getUiText(profile.language);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary} image={project.data.cover} type="article">
+  <article class="detail-page">
+    <header class="detail-header">
+      <a class="back-link" href="/projects/">{ui.projects.back}</a>
+      <p class="eyebrow">{projectStatusLabel(project.data.status, profile.language)}</p>
+      <h1><TitleText text={project.data.title} /></h1>
+      <p class="detail-summary">{project.data.summary}</p>
+
+      <div class="detail-meta">
+        <div>
+          <span>{ui.projects.date}</span>
+          <time datetime={project.data.date.toISOString()}>{formatDate(project.data.date, profile.language)}</time>
+        </div>
+        <div>
+          <span>{ui.projects.areas}</span>
+          <p>{project.data.tags.join(' / ')}</p>
+        </div>
+      </div>
+
+      {project.data.links.length > 0 && (
+        <ul class="detail-links" aria-label={ui.projects.linksAriaLabel}>
+          {project.data.links.map((link) => (
+            <li><a class="button button-secondary" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a></li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    {project.data.cover && (
+      <figure class="detail-cover">
+        <img src={project.data.cover} alt="" width="1600" height="960" />
+      </figure>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

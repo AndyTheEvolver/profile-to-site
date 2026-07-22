@@ -1,0 +1,24 @@
+---
+import type { Profile } from '../../core/schema';
+import { getUiText } from '../i18n';
+
+interface Props {
+  socials: Profile['socials'];
+  language?: string;
+}
+
+const { socials, language } = Astro.props;
+const ui = getUiText(language);
+---
+
+{socials.length > 0 && (
+  <ul class="social-links" aria-label={ui.socialLinksAriaLabel}>
+    {socials.map((social) => (
+      <li>
+        <a href={social.url} target="_blank" rel="noreferrer">
+          {social.label}<span aria-hidden="true"> ↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

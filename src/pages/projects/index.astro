@@ -1,0 +1,32 @@
+---
+import { getSiteContent } from '../../core/content';
+import ProjectCard from '../../site/components/ProjectCard.astro';
+import TitleText from '../../site/components/TitleText.astro';
+import { getUiText } from '../../site/i18n';
+import BaseLayout from '../../site/layouts/BaseLayout.astro';
+
+const { profile, projects } = await getSiteContent();
+const ui = getUiText(profile.language);
+---
+
+<BaseLayout title={ui.projects.pageTitle} description={ui.projects.pageDescription}>
+  <header class="page-hero">
+    <p class="eyebrow">{ui.projects.eyebrow}</p>
+    <h1><TitleText text={ui.projects.headline} /></h1>
+    <p>{ui.projects.introduction}</p>
+  </header>
+
+  <section class="page-section page-section-first" aria-label={ui.projects.allAriaLabel}>
+    {projects.length > 0 ? (
+      <div class="project-grid">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} language={profile.language} />)}
+      </div>
+    ) : (
+      <div class="empty-state">
+        <p class="eyebrow">{ui.projects.emptyEyebrow}</p>
+        <h2><TitleText text={ui.projects.emptyTitle} /></h2>
+        <p>{ui.projects.emptyDescription}</p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

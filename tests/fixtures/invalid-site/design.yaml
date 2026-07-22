@@ -1,0 +1,16 @@
+direction: test
+tone: test-only
+colorScheme: light
+density: comfortable
+motion: none
+heroLayout: stacked
+projectLayout: grid
+palette:
+  background: "#ffffff"
+  surface: "#f5f5f5"
+  text: "#111111"
+  muted: "#666666"
+  accent: "#ff0000"
+  line: "#dddddd"
+principles:
+  - 只用于失败测试

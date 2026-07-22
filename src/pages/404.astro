@@ -1,0 +1,18 @@
+---
+import { getSiteContent } from '../core/content';
+import BaseLayout from '../site/layouts/BaseLayout.astro';
+import TitleText from '../site/components/TitleText.astro';
+import { getUiText } from '../site/i18n';
+
+const { profile } = await getSiteContent();
+const ui = getUiText(profile.language);
+---
+
+<BaseLayout title={ui.notFound.pageTitle} description={ui.notFound.pageDescription}>
+  <section class="not-found">
+    <p class="eyebrow">404</p>
+    <h1><TitleText text={ui.notFound.headline} /></h1>
+    <p>{ui.notFound.explanation}</p>
+    <a class="button button-primary" href="/">{ui.notFound.backHome}</a>
+  </section>
+</BaseLayout>

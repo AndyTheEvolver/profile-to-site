@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img">
+  <rect width="1200" height="760" fill="#fffaf1"/>
+  <g fill="none" stroke="#191713" stroke-width="3">
+    <rect x="90" y="120" width="250" height="180" rx="20"/>
+    <rect x="475" y="290" width="250" height="180" rx="20"/>
+    <rect x="860" y="460" width="250" height="180" rx="20"/>
+    <path d="M340 210h130c70 0 70 170 5 170M725 380h130c70 0 70 170 5 170"/>
+  </g>
+  <circle cx="215" cy="210" r="38" fill="#d94f2b"/>
+  <circle cx="600" cy="380" r="38" fill="#d94f2b"/>
+  <circle cx="985" cy="550" r="38" fill="#d94f2b"/>
+  <text x="90" y="690" fill="#191713" font-family="Arial, sans-serif" font-size="28" letter-spacing="8">AGENT WORKBENCH</text>
+</svg>

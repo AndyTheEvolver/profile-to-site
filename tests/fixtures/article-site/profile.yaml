@@ -1,0 +1,17 @@
+name: 测试人物
+displayName: Article Fixture
+role: 内容创作者
+tagline: 这是只包含文章、不包含项目的自动化测试资料。
+intro: 这套资料用于确认文章型个人网站可以在没有项目文件时正常完成内容校验与构建。
+bio:
+  - 这是一套虚构的测试资料，不对应真实人物，也不会作为正式展示内容发布。
+avatar: /images/fixtures/article-fixture-avatar.svg
+email: fixture@example.com
+language: zh-CN
+skills:
+  - 内容写作
+socials: []
+highlights: []
+seo:
+  title: Article Fixture — 内容创作者
+  description: 一套只包含文章、不包含项目的虚构测试资料，用于验证内容型个人网站工作流。
