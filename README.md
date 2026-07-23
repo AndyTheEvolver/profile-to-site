@@ -29,16 +29,23 @@ Profile to Site 把“建立个人数字身份”做成一套可复用流程：�
 
 ## 最快开始
 
-### 1. 下载项目
+### 1. 用这个模板创建你自己的仓库
 
-打开终端，依次复制下面两行：
+在本仓库页面右上角点击绿色按钮 **Use this template → Create a new repository**，给你的新仓库起个名字并创建。这样你会得到一份属于自己的完整副本，可以自由提交改动，且不会影响原仓库。
+
+创建完成后，把**你自己**的新仓库 clone 到本地：
+
+```bash
+git clone https://github.com/<你的用户名>/<你的仓库名>.git
+cd <你的仓库名>
+```
+
+如果只想快速体验一次流程、不需要保留副本，也可以直接 clone 原仓库：
 
 ```bash
 git clone https://github.com/AndyTheEvolver/profile-to-site.git
 cd profile-to-site
 ```
-
-如果准备长期维护并保存到自己的 GitHub，可以先在仓库页面点击 **Use this template**，再 clone 你创建的新仓库。只想体验流程时，直接使用上面的命令即可。
 
 ### 2. 安装并检查
 
