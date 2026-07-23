@@ -34,7 +34,7 @@ Profile to Site 把“建立个人数字身份”做成一套可复用流程：�
 打开终端，依次复制下面两行：
 
 ```bash
-git clone https://github.com/Skyward666/profile-to-site.git
+git clone https://github.com/AndyTheEvolver/profile-to-site.git
 cd profile-to-site
 ```
 

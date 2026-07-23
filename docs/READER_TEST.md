@@ -36,7 +36,7 @@
 ## 2. 从 GitHub 冷启动
 
 ```bash
-git clone https://github.com/Skyward666/profile-to-site.git
+git clone https://github.com/AndyTheEvolver/profile-to-site.git
 cd profile-to-site
 npm run preflight
 npm ci
